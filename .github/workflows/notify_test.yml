@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       simulate_highlight:
-        description: "11/15(日)17:30 が復活した想定でも送る（目立つ通知の見え方を確認）"
+        description: "3/22(月)17:30 が復活した想定でも送る（目立つ通知の見え方を確認）"
         required: false
         type: boolean
         default: false
@@ -45,14 +45,14 @@ jobs:
 
           simulate = os.environ.get("SIMULATE") == "true"
 
-          # 11/15 が復活した状況を作る（目立つ通知の見え方を確認するため）
+          # HIGHLIGHT の公演が復活した状況を作る（目立つ通知の見え方を確認するため）
           real_parse = c.parse_performances
 
           def parse_with_simulation(page):
               perfs = real_parse(page)
               if simulate:
                   for p in perfs:
-                      if (p["date"], p["time"]) == ("2026/11/15", "17:30"):
+                      if (p["date"], p["time"]) == (c.HIGHLIGHT[0]["date"], c.HIGHLIGHT[0]["time"]):
                           for u in p["uketsuke"]:
                               if u["name"] == "先着一般発売":
                                   u["statuses"] = ["受付中"]
@@ -70,12 +70,13 @@ jobs:
           def push_with_test_mark(text):
               mark = "【通知テスト】これは動作確認です。実際の復活ではありません。"
               if simulate:
-                  mark += "\n※11/15 の行は、見え方を確認するための作り物です。"
+                  hl = c.HIGHLIGHT[0]
+                  mark += f"\n※{hl['date']} {hl['time']} の行は、見え方を確認するための作り物です。"
               real_push(mark + "\n\n" + text)
 
           c.line_push = push_with_test_mark
 
-          print(f"[テスト] 11/15 の復活を模擬する: {simulate}")
+          print(f"[テスト] {c.HIGHLIGHT[0]} の復活を模擬する: {simulate}")
           raise SystemExit(c.main())
           PY
 
