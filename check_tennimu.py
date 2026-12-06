@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """
-ミュージカル『新テニスの王子様』の指定公演が復活したら LINE に通知する。
+ミュージカル『テニスの王子様』の指定公演が復活したら LINE に通知する。
 
 ■ 何を見ているか
 イープラスの「公演詳細」ページ（/sf/detail/xxxxxxxxx）を取得し、
 公演ごとの受付ステータスを読む。「予定枚数終了 → 受付中」に
 変わった瞬間が「復活」。
 
-  https://eplus.jp/sf/detail/0473460021
+  https://eplus.jp/sf/detail/0473460001
+
+■ 詳細ページが2つに分かれている（2026-12-06 判明）
+後編は1ページに全公演が載っていない。「関連のチケット情報」として
+別ページが立っており、そちらにしかない公演がある。片方だけ見ると
+静かに取りこぼすので、EVENT_URLS に両方を並べて両方を見る。
 
 ■ 過去の結論との違い（重要）
 以前「イープラスは自動取得できない」と結論づけたが、あれは
@@ -23,7 +28,7 @@
 その中に開演時刻・会場と、受付ごとの ticket-status__item が入る。
 1公演に受付が複数ある（先行と一般発売など）ため、状態は配列で持つ。
 
-  <div class="block-ticket-fixed__date"><span>2026/</span><span>11/15(日)</span></div>
+  <div class="block-ticket-fixed__date"><span>2027/</span><span>3/22(月)</span></div>
   <span class="block-ticket-fixed__time">開演：17:30～</span>
   <span class="ticket-status__item ...">予定枚数終了</span>
 
@@ -40,8 +45,18 @@ from pathlib import Path
 from common import JST, http_get, line_push, load_state, save_state
 
 # ---- 監視条件 -------------------------------------------------------------
-EVENT_NAME = "ミュージカル『新テニスの王子様』The Final Stage"
-EVENT_URL = "https://eplus.jp/sf/detail/0473460021"
+EVENT_NAME = "ミュージカル『テニスの王子様』4thシーズン 全国大会 青学vs立海 後編"
+
+# 後編のチケットは2つの詳細ページに分かれている。両方見ないと取りこぼす。
+#   ...0001  1/17〜3/22 の全48公演（先着一般発売・抽選イープラス先行）
+#   ...0029  1/22 17:30 だけの特別販売。0001 には載っていない
+# 公演が同じ日時で両方に載っていても、受付はまとめて1公演として扱われる。
+EVENT_URLS = [
+    "https://eplus.jp/sf/detail/0473460001",
+    "https://eplus.jp/sf/detail/0473460029",
+]
+# 通知の末尾に載せる代表URL。全公演が載っている方を使う。
+EVENT_URL = EVENT_URLS[0]
 
 # ページに出ている公演・受付を全部見る。個別の指定は不要。
 # 公演日を過ぎたものは自動で見送る。
@@ -49,7 +64,7 @@ EVENT_URL = "https://eplus.jp/sf/detail/0473460021"
 # ただし下記は特に待っている公演なので、通知で目立たせ、先頭に並べる。
 # さらに、まだ公演日前なのにページから消えた場合は異常として警告を出す。
 HIGHLIGHT = [
-    {"date": "2026/11/15", "time": "17:30"},
+    {"date": "2027/3/22", "time": "17:30"},
 ]
 
 # この文字列が受付ステータスにあれば「買える」とみなす。
@@ -62,6 +77,27 @@ PARSE_FAIL_ALERT_AT = 3
 
 def strip_tags(s: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+
+
+def merge_performances(items: list[dict]) -> list[dict]:
+    """同じ (日付, 開演時刻) の公演を1件にまとめ、受付を足し合わせる。
+
+    同じ公演が複数ブロックに分かれて載る。受付の種類ごとに別ブロックになるため、
+    一般発売だけのブロックと当日引換券だけのブロックが別々に現れる。
+    まとめないと、先に見つかったブロックの受付しか見えない。
+    詳細ページが複数ある場合、ページをまたいでも同じことが起きる。
+    """
+    merged: dict[tuple[str, str], dict] = {}
+    for p in items:
+        key = (p["date"], p["time"])
+        if key in merged:
+            merged[key]["uketsuke"] += p["uketsuke"]
+            # 会場・地域は空でない方を残す
+            merged[key]["venue"] = merged[key]["venue"] or p["venue"]
+            merged[key]["region"] = merged[key]["region"] or p["region"]
+        else:
+            merged[key] = dict(p, uketsuke=list(p["uketsuke"]))
+    return list(merged.values())
 
 
 def parse_performances(page: str) -> list[dict]:
@@ -108,20 +144,7 @@ def parse_performances(page: str) -> list[dict]:
             }
         )
 
-    # 同じ公演が複数ブロックに分かれて載る。受付の種類ごとに別ブロックになるため、
-    # 一般発売だけのブロックと当日引換券だけのブロックが別々に現れる。
-    # まとめないと、先に見つかったブロックの受付しか見えない。
-    merged: dict[tuple[str, str], dict] = {}
-    for p in out:
-        key = (p["date"], p["time"])
-        if key in merged:
-            merged[key]["uketsuke"] += p["uketsuke"]
-            # 会場・地域は空でない方を残す
-            merged[key]["venue"] = merged[key]["venue"] or p["venue"]
-            merged[key]["region"] = merged[key]["region"] or p["region"]
-        else:
-            merged[key] = p
-    return list(merged.values())
+    return merge_performances(out)
 
 
 def perf_date(perf: dict) -> date:
@@ -161,15 +184,23 @@ def main() -> int:
 
     print(f"[{now}] {EVENT_NAME}")
 
-    try:
-        page = http_get(EVENT_URL, accept="text/html")
-    except RuntimeError as e:
-        return record_failure(state, f"ページ取得に失敗: {e}")
+    # どのページも「読めなければ失敗」として扱う。片方だけ読めた状態で
+    # 平常運転のふりをすると、載っていない側の復活を黙って見逃すため。
+    collected: list[dict] = []
+    for url in EVENT_URLS:
+        try:
+            page = http_get(url, accept="text/html")
+        except RuntimeError as e:
+            return record_failure(state, f"ページ取得に失敗（{url}）: {e}")
 
-    performances = parse_performances(page)
-    if not performances:
-        # 1件も読めない＝作りが変わったか遮断された。黙って見逃さないよう失敗扱いにする。
-        return record_failure(state, "公演を1件も読み取れませんでした")
+        got = parse_performances(page)
+        if not got:
+            # 1件も読めない＝作りが変わったか遮断された。黙って見逃さないよう失敗扱いにする。
+            return record_failure(state, f"公演を1件も読み取れませんでした（{url}）")
+        collected += got
+
+    # ページをまたいで同じ公演が載っていても1件にまとめる。
+    performances = merge_performances(collected)
 
     print(f"  ページ全体で {len(performances)} 公演を確認")
 
