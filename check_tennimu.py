@@ -301,6 +301,17 @@ def main() -> int:
 
     state["parse_failures"] = 0
     state.pop("failing_since", None)
+
+    # 生存記録。日付までしか持たないので、状態ファイルは1日1回しか変わらない。
+    #
+    # これは見栄えのためではない。GitHub は「リポジトリに活動がないと schedule を
+    # 自動で止める」仕様で、チェーン（99時間）を次につなぐのは cron である。
+    # 復活が何週間も起きなければ state は変わらず、commit も起きないので、
+    # 公演期間（3か月以上）の途中で cron が止まり、監視が静かに終わる。
+    # 1日1回 commit が走るようにして、それを防ぐ。
+    # 「いつまで動いていたか」が git log から読めるという利点もある。
+    state["last_ok_date"] = datetime.now(JST).strftime("%Y-%m-%d")
+
     # 通知より先に保存する。送信に失敗しても復旧通知を繰り返さないため。
     save_state(STATE_PATH, state)
 
