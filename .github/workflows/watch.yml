@@ -36,7 +36,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -55,7 +55,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -74,7 +74,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -93,7 +93,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -112,7 +112,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -131,7 +131,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -150,7 +150,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -169,7 +169,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -188,7 +188,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -207,7 +207,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -226,7 +226,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -245,7 +245,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -264,7 +264,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -283,7 +283,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -302,7 +302,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -321,7 +321,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -340,7 +340,7 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
 
@@ -359,6 +359,6 @@ jobs:
       - name: 監視ループ
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
-          INTERVAL_SECONDS: "60" # 1分ごとに確認（2026-12-06 に10秒から変更。利用者の指定）
+          INTERVAL_SECONDS: "10" # 10秒ごとに確認（2026-12-12 に1分から戻した。利用者の指定）
           RUN_SECONDS: "19800" # 5時間30分走り続ける
         run: bash watch_loop.sh
